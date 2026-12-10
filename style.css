@@ -1,0 +1,246 @@
+/* ===== Reset e variáveis ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cor-fundo: #000000;
+  --cor-destaque: #bb0268;
+  --cor-texto: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== Botão reutilizável ===== */
+.botao {
+  display: inline-block;
+  padding: 14px 28px;
+  background-color: var(--cor-destaque);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+@media (hover: hover) {
+  .botao:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+}
+
+.botao:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 3px;
+}
+
+/* ===== Nav ===== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+nav ul {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  color: var(--cor-texto);
+  text-decoration: none;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+@media (hover: hover) {
+  nav a:hover {
+    color: var(--cor-destaque);
+    border-bottom-color: var(--cor-destaque);
+  }
+}
+
+nav a:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+/* ===== Base das seções ===== */
+section {
+  padding: 60px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  scroll-margin-top: 70px;
+}
+
+section h2 {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+/* ===== Topo / descrição ===== */
+#descricao {
+  max-width: none;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(160deg, #1a1a1a 0%, #000 100%);
+}
+
+#descricao h1 {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  margin-bottom: 20px;
+}
+
+#descricao p {
+  max-width: 480px;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  opacity: 0.9;
+}
+
+/* ===== Serviços (cards) ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 24px;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.card h3 {
+  margin-bottom: 8px;
+}
+
+.card p {
+  opacity: 0.85;
+  margin-bottom: 20px;
+}
+
+.preco {
+  margin-top: auto;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cor-destaque);
+  }
+}
+
+/* ===== Agenda ===== */
+#agenda {
+  max-width: none;
+  text-align: center;
+  background-color: #1a1a1a;
+}
+
+#agenda h2,
+#agenda p {
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#agenda p {
+  margin-bottom: 28px;
+  opacity: 0.9;
+}
+
+/* ===== Rodapé ===== */
+.rodape {
+  background: #111;
+  color: #ccc;
+  padding: 40px 20px 20px;
+}
+
+.rodape-conteudo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.rodape-bloco h3 {
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.rodape-bloco a {
+  display: block;
+  color: #ccc;
+  text-decoration: none;
+  margin-top: 4px;
+}
+
+.rodape-copy {
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: 32px;
+  border-top: 1px solid #333;
+  padding-top: 16px;
+}
+
+/* ===== Responsivo ===== */
+
+/* Telas bem pequenas */
+@media (max-width: 400px) {
+  nav a {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Tablet e desktop */
+@media (min-width: 768px) {
+  section {
+    padding: 80px 40px;
+  }
+
+  #descricao p {
+    font-size: 1.15rem;
+  }
+}
