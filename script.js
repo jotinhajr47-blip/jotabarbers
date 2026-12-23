@@ -23,7 +23,7 @@ if (!areaHorarios) {
 }
 
 // Número da barbearia: 55 + DDD + telefone (troque pelo seu pra testar)
-const telefone = '5585989295313';s
+const telefone = '5585989295313';
 
 const horarios = ['09:00', '10:00', '11:00', '12:00', '13:00',
                   '14:00', '15:00', '16:00', '17:00', '18:00'];
