@@ -13,6 +13,8 @@ const titulo = document.querySelector('#agenda-titulo');
 const campoDia = document.querySelector('#campo-dia');
 const diaEscolhido = document.querySelector('#dia-escolhido');
 const btnEnviar = document.querySelector('#btn-enviar');
+const aviso = document.querySelector('#aviso');
+const btnInicio = document.querySelector('#btn-inicio');
 let areaHorarios = document.querySelector('#horarios');
 
 // Se a div dos horários não estiver no HTML, cria aqui
@@ -156,11 +158,22 @@ btnEnviar.addEventListener('click', async function (evento) {
     return;
   }
 
-  mostrarHorarios();                        // o horário já some
+  // fecha o painel e mostra o aviso
+  painel.hidden = true;
+  btnEnviar.hidden = true;
+  botoes.forEach(function (b) { b.textContent = 'Agendar'; });
+  aviso.hidden = false;
 
   if (novaAba) {
     novaAba.location.href = link;           // computador: nova aba
   } else {
-    window.location.href = link;            // celular: mesma aba
+    // celular: espera 2,5s pra pessoa ler o aviso
+    setTimeout(function () { window.location.href = link; }, 2500);
   }
+});
+
+// ===== Aviso de sucesso: voltar ao início =====
+btnInicio.addEventListener('click', function () {
+  aviso.hidden = true;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
