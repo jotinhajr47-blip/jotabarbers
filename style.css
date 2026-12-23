@@ -262,6 +262,7 @@ section h2 {
   background: var(--cor-destaque);
   border-color: var(--cor-destaque);
 }
+
 #btn-enviar[hidden] {
   display: none;
 }
