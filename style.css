@@ -134,6 +134,7 @@ section h2 {
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: start; /* só o card aberto cresce */
   gap: 20px;
 }
 
@@ -168,6 +169,101 @@ section h2 {
     transform: translateY(-4px);
     border-color: var(--cor-destaque);
   }
+}
+
+/* ===== Botão dos cards ===== */
+.btn-agendar {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto);
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.3s;
+}
+
+@media (hover: hover) {
+  .btn-agendar:hover {
+    filter: brightness(1.2);
+  }
+}
+
+.btn-agendar:focus-visible {
+  outline: 2px solid var(--cor-texto);
+  outline-offset: 3px;
+}
+
+/* ===== Painel de agendamento ===== */
+
+/* Anula os estilos gerais de "section" dentro do painel */
+#agenda-painel {
+  max-width: none;
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid #333;
+}
+
+/* O flex só vale quando o painel não está escondido */
+#agenda-painel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#agenda-titulo {
+  margin-bottom: 0;
+  font-size: 1.1rem;
+  text-align: left;
+}
+
+#campo-dia {
+  width: 100%;
+  padding: 10px;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  color-scheme: dark;
+  border: 1px solid #333;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+#campo-dia:focus {
+  border-color: var(--cor-destaque);
+}
+
+#dia-escolhido {
+  margin-bottom: 0;
+  opacity: 1;
+  color: var(--cor-destaque);
+  font-weight: 600;
+}
+
+#horarios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.btn-horario {
+  padding: 8px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 8px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-horario.selecionado {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+}
+#btn-enviar[hidden] {
+  display: none;
 }
 
 /* ===== Agenda ===== */
@@ -238,6 +334,11 @@ section h2 {
 @media (min-width: 768px) {
   section {
     padding: 80px 40px;
+  }
+
+  /* o painel também é uma section: mantém o espaçamento dele */
+  #agenda-painel {
+    padding: 16px 0 0;
   }
 
   #descricao p {

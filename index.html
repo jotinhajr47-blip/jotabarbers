@@ -29,34 +29,50 @@
       <h3>Corte Masculino</h3>
       <p>Corte de cabelo masculino com estilo e qualidade.</p>
       <span class="preco">R$ 30,00</span>
+      <button type="button" class="btn-agendar" data-servico="Corte Masculino">Agendar</button>
     </article>
         <article class="card">
       <h3>Barba</h3>
       <p>Modelagem e corte de barba com acabamento perfeito.</p>
       <span class="preco">R$ 25,00</span>
+      <button type="button" class="btn-agendar" data-servico="Barba">Agendar</button>
     </article>
         <article class="card">
       <h3>Cabelo + Barba</h3>
       <p>Modelagem e corte de barba e cabelo com acabamento perfeito.</p>
       <span class="preco">R$ 45,00</span>
+      <button type="button" class="btn-agendar" data-servico="Cabelo + Barba">Agendar</button>
     </article>
         <article class="card">
       <h3>Sobrancelha</h3>
       <p>Design e retrato de sobrancelha com acabamento perfeito.</p>
       <span class="preco">R$ 10,00</span>
+      <button type="button" class="btn-agendar" data-servico="Sobrancelha">Agendar</button>
     </article>
         <article class="card">
       <h3>Nevou</h3>
       <p>Corte + Nevou, deixando seu cabelo na régua e branco igual gelo.</p>
       <span class="preco">R$ 90,00</span>
+      <button type="button" class="btn-agendar" data-servico="Nevou">Agendar</button>
     </article>
         <article class="card">
       <h3>Luzes</h3>
       <p>Corte + Luzes, deixando você no estilo que você deseja.</p>
       <span class="preco">R$ 80,00</span>
+      <button type="button" class="btn-agendar" data-servico="Luzes">Agendar</button>
     </article>
     </div>
     
+</section>
+
+<section id="agenda-painel" hidden>
+  <h2 id="agenda-titulo"></h2>
+
+  <label for="campo-dia">Escolha o dia:</label>
+  <input type="date" id="campo-dia">
+  <p id="dia-escolhido"></p>
+  <div id="horarios"></div>
+  <a id="btn-enviar" class="botao" target="_blank" hidden>Confirmar no WhatsApp</a>
 </section>
 
 <section id="agenda">
@@ -92,6 +108,7 @@
 
   <p class="rodape-copy">© 2026 Jota Barber's. Todos os direitos reservados.</p>
 </footer>
-    
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
 </body>
 </html>
